@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>PuzzleHub</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 
 <style>
     :root {
@@ -26,7 +27,7 @@
         padding: 12px 18px;
         background: var(--background);
         color: var(--text);
-        font-family: Arial, Helvetica, sans-serif;
+        font-family: monospace;
     }
 
     .container {
@@ -55,7 +56,7 @@
     .heading p {
         font-size: 13px;
         color: var(--muted);
-        margin: 0 0 0 10px;
+        margin: 0 0 0 12px;
         text-align: left;
     }
 
@@ -195,85 +196,92 @@
 
 const games = [
 
-    // WORD GAMES
-
     {
         name: "Wordle",
+        heart: 1,
         description: "Guess the hidden five-letter word in six attempts using colour-coded clues.",
         url: "https://www.nytimes.com/games/wordle/index.html"
     },
 
     {
         name: "Quordle",
+        heart: 1,
         description: "Solve four Wordle-style puzzles simultaneously.",
-        url: "https://www.quordle.com/"
+        url: "https://www.merriam-webster.com/games/quordle/#/classic"
+    },
+
+    {
+        name: "Thirtle",
+        heart: 0,
+        description: "Figure out 30 puzzles as quickly as possible",
+        url: "https://wordle-unlimited.io/thirtle"
     },
 
     {
         name: "Wordle Unlimited",
+        heart: 1,
         description: "Play unlimited Wordle-style word guessing puzzles.",
         url: "https://wordleunlimited.org/"
     },
 
     {
         name: "Poople",
-        description: "A quirky word puzzle built around changing letters.",
+        heart: 1,
+        description: "Change a single letter at a time until you reach POOP.",
         url: "https://pooplegame.com/"
     },
 
     {
         name: "Krillion",
+        heart: 0,
         description: "Answer trivia questions with uncommon answers.",
         url: "https://krillion.io/"
     },
 
     {
         name: "Minute Cryptic",
+        heart: 0,
         description: "Solve a daily cryptic crossword clue with hints and explanations.",
         url: "https://minutecryptic.org/"
     },
 
     {
         name: "Anything Grid",
+        heart: 0,
         description: "Complete a daily trivia grid using answers that match its categories.",
         url: "https://anythinggrid.com/"
     },
 
     {
         name: "Jeff Goldblumle",
-        description: "A daily guessing game inspired by Jeff Goldblum.",
+        description: "90% of the time, the answer is Jeff Goldblum.",
         url: "https://jeffgoldblumle.com/"
     },
 
     {
         name: "Hidden Layer Labs",
+        heart: 0,
         description: "Explore puzzles and games from Hidden Layer Labs.",
         url: "https://www.hiddenlayerlabs.com/play/"
     },
 
     {
         name: "Tungle",
+        heart: 0,
         description: "Find hidden words by tracing connected letters in a grid.",
         url: "https://www.tungle.app/"
     },
 
     {
-        name: "Datwords",
-        description: "A word-based puzzle challenge.",
-        url: "https://datwords.com/"
-    },
-
-
-    // PZL GAMES
-
-    {
         name: "9 Words",
+        heart: 0,
         description: "A timed word unscrambling challenge.",
         url: "https://pzlgames.com/games/9words/"
     },
 
     {
         name: "Zanagrams",
+        heart: 0,
         description: "A word puzzle involving anagrams and connected letters.",
         url: "https://pzlgames.com/games/zanagrams/"
     },
@@ -286,60 +294,67 @@ const games = [
 
     {
         name: "Unkrillion",
+        heart: 0,
         description: "Find uncommon answers to trivia questions.",
-        url: "https://pzlgames.com/games/unkrillion/"
+        url: "https://unkrillion.io/"
     },
 
     {
         name: "Exploding Hamsters",
         description: "A fast-paced puzzle challenge.",
-        url: "https://pzlgames.com/games/exploding-hamsters/"
+        url: "https://pzlgames.com/games/explodinghamsters/"
     },
 
     {
         name: "Crowdle",
+        heart: 0,
         description: "Try to predict the answers most people would give.",
         url: "https://pzlgames.com/games/crowdle/"
     },
 
     {
         name: "Definitions",
+        heart: 0,
         description: "A vocabulary and definition-based puzzle.",
         url: "https://pzlgames.com/games/definitions/"
     },
 
     {
         name: "Word Snake",
+        heart: 0,
         description: "Find words by following connected letters.",
-        url: "https://pzlgames.com/games/word-snake/"
+        url: "https://pzlgames.com/games/wordsnake/"
     },
 
     {
         name: "Sunflowers",
+        heart: 0,
         description: "A logical garden-themed puzzle.",
         url: "https://pzlgames.com/games/sunflowers/"
     },
 
     {
         name: "18 Words",
+        heart: 0,
         description: "A longer timed word unscrambling challenge.",
         url: "https://pzlgames.com/games/18words/"
     },
 
     {
         name: "Zanagrams Master",
+        heart: 0,
         description: "A more challenging Zanagrams puzzle.",
-        url: "https://pzlgames.com/games/zanagrams-master/"
+        url: "https://pzlgames.com/games/zanagramsmaster/"
     },
 
     {
         name: "Sunflowers Master",
+        heart: 0,
         description: "A more challenging logical garden puzzle.",
-        url: "https://pzlgames.com/games/sunflowers-master/"
+        url: "https://pzlgames.com/games/sunflowersmaster/"
     }
 
 ];
-
 
 // Generate game list
 
@@ -358,7 +373,7 @@ games.forEach((game) => {
     header.setAttribute("aria-expanded", "false");
 
     const name = document.createElement("span");
-    name.textContent = game.name;
+    name.textContent = game.name + (game.heart === 1 ? " 💛" : "");
 
     const arrow = document.createElement("span");
     arrow.className = "arrow";
