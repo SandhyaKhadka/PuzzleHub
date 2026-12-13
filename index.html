@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PuzzleHub</title>
+
+<style>
+    :root {
+        --blue: #004BFC;
+        --purple: #BD48DB;
+        --background: #F8F9FC;
+        --text: #24283A;
+        --muted: #777D90;
+        --border: #E9EAF1;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 12px 18px;
+        background: var(--background);
+        color: var(--text);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+    }
+    
+    /* Header */
+
+    .header {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        margin: 0 0 30px;
+    }
+
+    .logo {
+        width: 200px;
+        height: auto;
+        object-fit: contain;
+        object-position: left center;
+    }
+
+    .heading p {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 0 0 0 10px;
+        text-align: left;
+    }
+
+
+    /* Game list */
+
+    .game {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        margin-bottom: 11px;
+        overflow: hidden;
+        box-shadow: 0 2px 7px rgba(20,30,70,0.035);
+    }
+
+    .game-header {
+        width: 100%;
+        padding: 18px 17px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: transparent;
+        border: none;
+        color: var(--text);
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: left;
+    }
+
+    .game-header:hover,
+    .game.active .game-header {
+        color: var(--blue);
+    }
+
+    .arrow {
+        font-size: 19px;
+        color: var(--blue);
+        transition: transform 0.25s ease;
+        flex-shrink: 0;
+    }
+
+    .game.active .arrow {
+        transform: rotate(180deg);
+        color: var(--purple);
+    }
+
+    /* Expanded content */
+
+    .game-content {
+        display: none;
+        padding: 0 17px 18px;
+        border-top: 1px solid #F0F0F5;
+    }
+
+    .game.active .game-content {
+        display: block;
+    }
+
+    .game-content p {
+        font-size: 13px;
+        line-height: 1.65;
+        color: var(--muted);
+        margin: 14px 0;
+    }
+
+    .play-link {
+        display: inline-block;
+        padding: 10px 16px;
+        border-radius: 7px;
+        background: var(--blue);
+        color: white;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        transition: background 0.2s;
+    }
+
+    .play-link:hover {
+        background: var(--purple);
+    }
+
+    /* Footer */
+
+    .footer {
+        text-align: center;
+        color: #A0A3B0;
+        font-size: 11px;
+        margin-top: 28px;
+        padding-bottom: 15px;
+    }
+
+    @media (max-width: 360px) {
+        body {
+            padding: 22px 13px;
+        }
+
+        .heading h1 {
+            font-size: 22px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    
+    <!-- Header -->
+    <header class="header">
+
+        <img
+            src="logo.svg"
+            alt="Logo"
+            class="logo"
+        >
+
+        <div class="heading">
+            <p>A little collection of games to play every day.</p>
+        </div>
+
+    </header>
+
+
+    <!-- Games -->
+    <main id="gameList"></main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        Your daily dose of puzzles & fun.
+    </footer>
+
+</div>
+
+<script>
+
+const games = [
+
+    // WORD GAMES
+
+    {
+        name: "Wordle",
+        description: "Guess the hidden five-letter word in six attempts using colour-coded clues.",
+        url: "https://www.nytimes.com/games/wordle/index.html"
+    },
+
+    {
+        name: "Quordle",
+        description: "Solve four Wordle-style puzzles simultaneously.",
+        url: "https://www.quordle.com/"
+    },
+
+    {
+        name: "Wordle Unlimited",
+        description: "Play unlimited Wordle-style word guessing puzzles.",
+        url: "https://wordleunlimited.org/"
+    },
+
+    {
+        name: "Poople",
+        description: "A quirky word puzzle built around changing letters.",
+        url: "https://pooplegame.com/"
+    },
+
+    {
+        name: "Krillion",
+        description: "Answer trivia questions with uncommon answers.",
+        url: "https://krillion.io/"
+    },
+
+    {
+        name: "Minute Cryptic",
+        description: "Solve a daily cryptic crossword clue with hints and explanations.",
+        url: "https://minutecryptic.org/"
+    },
+
+    {
+        name: "Anything Grid",
+        description: "Complete a daily trivia grid using answers that match its categories.",
+        url: "https://anythinggrid.com/"
+    },
+
+    {
+        name: "Jeff Goldblumle",
+        description: "A daily guessing game inspired by Jeff Goldblum.",
+        url: "https://jeffgoldblumle.com/"
+    },
+
+    {
+        name: "Hidden Layer Labs",
+        description: "Explore puzzles and games from Hidden Layer Labs.",
+        url: "https://www.hiddenlayerlabs.com/play/"
+    },
+
+    {
+        name: "Tungle",
+        description: "Find hidden words by tracing connected letters in a grid.",
+        url: "https://www.tungle.app/"
+    },
+
+    {
+        name: "Datwords",
+        description: "A word-based puzzle challenge.",
+        url: "https://datwords.com/"
+    },
+
+
+    // PZL GAMES
+
+    {
+        name: "9 Words",
+        description: "A timed word unscrambling challenge.",
+        url: "https://pzlgames.com/games/9words/"
+    },
+
+    {
+        name: "Zanagrams",
+        description: "A word puzzle involving anagrams and connected letters.",
+        url: "https://pzlgames.com/games/zanagrams/"
+    },
+
+    {
+        name: "Middle Word",
+        description: "Find the word alphabetically between two given words.",
+        url: "https://pzlgames.com/games/middleword/"
+    },
+
+    {
+        name: "Unkrillion",
+        description: "Find uncommon answers to trivia questions.",
+        url: "https://pzlgames.com/games/unkrillion/"
+    },
+
+    {
+        name: "Exploding Hamsters",
+        description: "A fast-paced puzzle challenge.",
+        url: "https://pzlgames.com/games/exploding-hamsters/"
+    },
+
+    {
+        name: "Crowdle",
+        description: "Try to predict the answers most people would give.",
+        url: "https://pzlgames.com/games/crowdle/"
+    },
+
+    {
+        name: "Definitions",
+        description: "A vocabulary and definition-based puzzle.",
+        url: "https://pzlgames.com/games/definitions/"
+    },
+
+    {
+        name: "Word Snake",
+        description: "Find words by following connected letters.",
+        url: "https://pzlgames.com/games/word-snake/"
+    },
+
+    {
+        name: "Sunflowers",
+        description: "A logical garden-themed puzzle.",
+        url: "https://pzlgames.com/games/sunflowers/"
+    },
+
+    {
+        name: "18 Words",
+        description: "A longer timed word unscrambling challenge.",
+        url: "https://pzlgames.com/games/18words/"
+    },
+
+    {
+        name: "Zanagrams Master",
+        description: "A more challenging Zanagrams puzzle.",
+        url: "https://pzlgames.com/games/zanagrams-master/"
+    },
+
+    {
+        name: "Sunflowers Master",
+        description: "A more challenging logical garden puzzle.",
+        url: "https://pzlgames.com/games/sunflowers-master/"
+    }
+
+];
+
+
+// Generate game list
+
+const gameList = document.getElementById("gameList");
+
+games.forEach((game) => {
+
+    const item = document.createElement("section");
+    item.className = "game";
+
+    // Header button
+    const header = document.createElement("button");
+
+    header.className = "game-header";
+    header.type = "button";
+    header.setAttribute("aria-expanded", "false");
+
+    const name = document.createElement("span");
+    name.textContent = game.name;
+
+    const arrow = document.createElement("span");
+    arrow.className = "arrow";
+    arrow.textContent = "⌄";
+    arrow.setAttribute("aria-hidden", "true");
+
+    header.appendChild(name);
+    header.appendChild(arrow);
+
+    // Expanded content
+    const content = document.createElement("div");
+    content.className = "game-content";
+
+    const description = document.createElement("p");
+    description.textContent = game.description;
+
+    const link = document.createElement("a");
+
+    link.className = "play-link";
+    link.textContent = "Play Game ↗";
+    link.href = game.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    content.appendChild(description);
+    content.appendChild(link);
+
+    // Accordion behaviour
+    header.addEventListener("click", () => {
+
+        const wasActive = item.classList.contains("active");
+
+        // Collapse every game
+        document.querySelectorAll(".game").forEach((other) => {
+
+            other.classList.remove("active");
+
+            other.querySelector(".game-header")
+                .setAttribute("aria-expanded", "false");
+
+        });
+
+        // Expand selected game if it was closed
+        if (!wasActive) {
+
+            item.classList.add("active");
+
+            header.setAttribute("aria-expanded", "true");
+
+        }
+
+    });
+
+    item.appendChild(header);
+    item.appendChild(content);
+
+    gameList.appendChild(item);
+
+});
+
+</script>
+
+</body>
+</html>
