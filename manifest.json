@@ -1,7 +1,7 @@
 {
   "name": "PuzzleHub",
   "short_name": "PuzzleHub",
-  "start_url": "/",
+  "start_url": "https://sandhyakhadka.github.io/PuzzleHub/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#000000",
